@@ -1,6 +1,7 @@
 const { Server } = require("socket.io")
 const http = require("http")
 const crypto = require("crypto")
+require('dotenv').config();
 
 const server = http.createServer((req, res) => {
   res.writeHead(200);
@@ -699,7 +700,7 @@ io.on("connection", (socket) => {
       return;
     }
 
-    const roomId = isPrivate === "true"
+     const roomId = (isPrivate === "true")
       ? newPrivateRoom({ userId, username, profileImageURL, gameMoney, socket })
       : assignRoom({ userId, username, profileImageURL, gameMoney, socket });
 
@@ -826,6 +827,7 @@ io.on("connection", (socket) => {
 
 })
 const port=process.env.PORT;
+
 server.listen(port, () => {
   console.log(`Socket.IO server running on port ${port}`)
 })
